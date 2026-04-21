@@ -1,36 +1,67 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Cruise Countdown
 
-## Getting Started
+Mobile-first Next.js app that tracks progress toward a family cruise with a calm, premium presentation. The public page only shows percentage progress. The `/admin` page updates Firestore data behind a lightweight client-side password gate for V1.
 
-First, run the development server:
+## Stack
+
+- Next.js App Router
+- TypeScript
+- Tailwind CSS
+- Framer Motion
+- Firebase Firestore client SDK
+- Vercel deployment target
+
+## Environment
+
+Copy `.env.example` to `.env.local` and fill in the Firebase web config values for your project.
+
+Required variables:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+NEXT_PUBLIC_FIREBASE_API_KEY=
+NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=
+NEXT_PUBLIC_FIREBASE_PROJECT_ID=
+NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=
+NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=
+NEXT_PUBLIC_FIREBASE_APP_ID=
+NEXT_PUBLIC_ADMIN_PASSWORD=
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`NEXT_PUBLIC_ADMIN_PASSWORD` is intentionally lightweight because the admin gate is client-side for V1. It should be treated as a convenience deterrent, not real security.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Firestore
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Create a document at `progress/current` with this shape:
 
-## Learn More
+```json
+{
+  "totalSaved": 0,
+  "goal": 1,
+  "lastUpdated": "2026-04-14T00:00:00.000Z",
+  "message": "The journey is just getting started."
+}
+```
 
-To learn more about Next.js, take a look at the following resources:
+The frontend computes the displayed percentage as `totalSaved / goal`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Local Development
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm install
+npm run dev
+```
 
-## Deploy on Vercel
+Open `http://localhost:3000` for the public page and `http://localhost:3000/admin` for updates.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Verification
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run lint
+npm run build
+```
+
+Both commands should pass before deployment.
+
+## Vercel
+
+Add the same environment variables in the Vercel project settings, then deploy normally. No Firebase credentials are hardcoded in the application.
