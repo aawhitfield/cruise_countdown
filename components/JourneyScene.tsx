@@ -60,7 +60,7 @@ export function JourneyScene({ percentage }: JourneySceneProps) {
       >
         <div className="absolute bottom-1 left-1/2 h-5 w-24 -translate-x-1/2 rounded-full bg-ocean-800/22 blur-xl sm:w-32" />
         <Image
-          src="/images/cruiseship.png"
+          src="/images/cruiseship-v2.png"
           alt="Cruise ship approaching the destination"
           fill
           priority
